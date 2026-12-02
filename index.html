@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#697b52">
+<title>Italy Trip Planner 2027</title>
+<style>
+:root{--ivory:#f7f4ec;--beige:#eae3d5;--olive:#697b52;--deep:#394532;--sage:#a7ad91;--ink:#34352e;--muted:#77786e;--line:#ded8ca;--white:#fffdf8;--red:#a65d4e}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:30px clamp(18px,5vw,64px) 24px;background:var(--deep);color:var(--ivory)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9cdbb}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,58px);margin:14px 0 8px}
+header p{margin:0;color:#d9dccf;font-size:14px}
+.header-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid #718066;border-radius:30px;padding:8px 13px;font-size:12px;color:#eef0e7}
+nav{display:flex;gap:8px;overflow:auto;padding:14px clamp(12px,4vw,48px);background:#eee9dd;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;color:var(--muted);padding:10px 15px;border-radius:30px;white-space:nowrap;font-size:13px}
+nav button.active{background:var(--olive);color:white}
+main{max-width:1180px;margin:auto;padding:28px clamp(14px,4vw,42px) 70px}
+.page{display:none}.page.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+h2{font:400 32px Georgia,serif;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.stat-label{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.stat{font:400 30px Georgia,serif;margin-top:8px;color:var(--deep)}
+.card h3{font:400 21px Georgia,serif;margin:0 0 12px}
+.btn{border:0;border-radius:30px;padding:10px 16px;background:var(--olive);color:white;font-size:13px}
+.btn.secondary{background:var(--beige);color:var(--deep)}.btn.ghost{background:transparent;color:var(--olive);border:1px solid var(--line)}
+.btn.danger{background:#f3e5e0;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.event-list,.simple-list{display:flex;flex-direction:column;gap:9px}
+.event{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border:0}.datebox{min-width:48px;text-align:center;background:var(--beige);border-radius:10px;padding:7px 4px;color:var(--deep)}
+.datebox b{display:block;font:22px Georgia,serif}.datebox small{font-size:9px;text-transform:uppercase}
+.event strong{display:block;font-size:14px}.event small{color:var(--muted);font-size:12px}
+.tag{display:inline-block;background:#e8ebdf;color:var(--deep);font-size:10px;padding:4px 8px;border-radius:20px;margin-top:5px}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.calendar-toolbar h3{margin:0;font:25px Georgia,serif}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.weekday{text-align:center;font-size:10px;text-transform:uppercase;color:var(--muted);padding:8px 0}
+.day{min-height:110px;background:var(--white);border:1px solid var(--line);border-radius:9px;padding:7px;overflow:hidden}
+.day.out{opacity:.35}.day.today{border:2px solid var(--olive)}
+.daynum{font-size:12px;color:var(--muted);margin-bottom:5px}
+.cal-event{display:block;width:100%;text-align:left;border:0;border-radius:5px;padding:5px 6px;margin:3px 0;background:#e8ebdf;color:var(--deep);font-size:10px;line-height:1.25;overflow:hidden}
+.cal-event.work{background:#ece8df}.cal-event.travel{background:#e8e4ef}.cal-event.meeting{background:#f0e5d9}.cal-event.rest{background:#e5ebe8}.cal-event.vacation{background:#dfe8d8}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:9px;padding:10px;color:var(--ink);font-size:13px}
+textarea{min-height:76px;resize:vertical}label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}
+.modal{display:none;position:fixed;inset:0;background:#20251dcc;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}
+.modalbox{background:var(--ivory);border-radius:18px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h3{font:26px Georgia,serif;margin:0}
+.destination{display:flex;flex-direction:column;gap:8px;min-height:190px}.destination .place{font:26px Georgia,serif;color:var(--deep)}.destination p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.money{font:25px Georgia,serif;color:var(--deep)}.rowline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.task{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.task input{width:auto}.task.done span{text-decoration:line-through;color:var(--muted)}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:760px){.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.day{min-height:86px;padding:4px}.cal-event{font-size:9px;padding:4px}.daynum{font-size:11px}.calendar{gap:3px}.weekday{font-size:9px}}
+@media(max-width:420px){.day{min-height:72px}.cal-event{font-size:8px}.calendar-toolbar h3{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><span class="eyebrow">Travel journal · Spring 2027</span><span class="eyebrow">Personal edition</span></div>
+ <h1>Italy Trip Planner</h1>
+ <p>Un viaggio da vivere con calma, partendo da Mantova.</p>
+ <div class="header-meta"><span class="pill">01 — 19 marzo 2027</span><span class="pill">Base: Mantova</span><span class="pill">3 viaggiatrici</span></div>
+</header>
+<nav>
+ <button class="active" data-page="overview">Panoramica</button><button data-page="calendar">Calendario</button><button data-page="places">Destinazioni</button><button data-page="budget">Budget</button><button data-page="tasks">Da fare</button>
+</nav>
+<main>
+<section id="overview" class="page active">
+ <div class="section-head"><div><h2>Il viaggio, a colpo d’occhio</h2><p class="sub">Un programma flessibile, con spazio per riposare.</p></div><button class="btn" onclick="openEvent()">＋ Aggiungi attività</button></div>
+ <div class="grid">
+  <div class="card span-3"><div class="stat-label">Durata</div><div class="stat">19 giorni</div></div>
+  <div class="card span-3"><div class="stat-label">Viaggiatrici</div><div class="stat">3</div></div>
+  <div class="card span-3"><div class="stat-label">Base</div><div class="stat">Mantova</div></div>
+  <div class="card span-3"><div class="stat-label">Budget registrato</div><div class="stat" id="overviewSpend">€0</div></div>
+  <div class="card span-7"><h3>Prossimi appuntamenti</h3><div class="event-list" id="upcoming"></div></div>
+  <div class="card span-5"><h3>Promemoria del viaggio</h3><div class="simple-list">
+   <div class="rowline"><span>Arrivo</span><b>1 marzo · MXP</b></div><div class="rowline"><span>Rientro</span><b>19 marzo · MXP</b></div><div class="rowline"><span>Visita Betel</span><b>Martedì 9 · Bologna</b></div><div class="rowline"><span>Giornate fisse</span><b>6 e 7 marzo</b></div>
+  </div><p class="sub" style="margin-top:12px">Gli orari dei voli e gli spostamenti sono ancora da confermare.</p></div>
+  <div class="card span-12"><div class="section-head"><div><h3>Idee di viaggio</h3><p class="sub">Le tappe da valutare senza riempire ogni giornata.</p></div><button class="btn secondary" onclick="go('places')">Apri destinazioni</button></div><div class="grid" id="miniPlaces"></div></div>
+ </div>
+</section>
+<section id="calendar" class="page">
+ <div class="section-head"><div><h2>Calendario</h2><p class="sub">Tocca un’attività per modificarla. Puoi cambiare anche le date.</p></div><button class="btn" onclick="openEvent()">＋ Nuova attività</button></div>
+ <div class="card">
+  <div class="calendar-toolbar"><div class="actions"><button class="btn secondary" onclick="changeMonth(-1)">←</button><button class="btn secondary" onclick="changeMonth(1)">→</button></div><h3 id="monthTitle"></h3><button class="btn ghost" onclick="goToday()">Marzo 2027</button></div>
+  <div class="calendar" id="calendarGrid"></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Elenco attività</h3><div id="allEvents" class="event-list"></div></div>
+</section>
+<section id="places" class="page">
+ <div class="section-head"><div><h2>Destinazioni</h2><p class="sub">Le città e i luoghi che vorresti visitare durante il soggiorno.</p></div><button class="btn" onclick="openPlace()">＋ Aggiungi meta</button></div>
+ <div class="grid" id="placesGrid"></div>
+</section>
+<section id="budget" class="page">
+ <div class="section-head"><div><h2>Budget</h2><p class="sub">Registra le spese in euro e tieni sotto controllo il totale.</p></div><button class="btn" onclick="openExpense()">＋ Registra spesa</button></div>
+ <div class="grid">
+  <div class="card span-4"><div class="stat-label">Totale registrato</div><div class="stat" id="totalSpend">€0</div></div>
+  <div class="card span-4"><div class="stat-label">Quota media a testa</div><div class="stat" id="perPerson">€0</div></div>
+  <div class="card span-4"><div class="stat-label">Numero spese</div><div class="stat" id="expenseCount">0</div></div>
+  <div class="card span-12"><h3>Spese registrate</h3><div id="expenses"></div></div>
+ </div>
+</section>
+<section id="tasks" class="page">
+ <div class="section-head"><div><h2>Lista delle cose da fare</h2><p class="sub">Piccoli passi per arrivare al viaggio organizzate.</p></div><button class="btn" onclick="openTask()">＋ Aggiungi promemoria</button></div>
+ <div class="card"><div id="tasksList"></div></div>
+</section>
+</main>
+<footer>ITALY TRIP PLANNER · 2027 <br>Le modifiche sono salvate in questo browser. Esporta periodicamente un backup.</footer>
+
+<div class="modal" id="eventModal"><div class="modalbox"><div class="modalhead"><h3 id="eventModalTitle">Nuova attività</h3><button class="btn ghost" onclick="closeModal('eventModal')">Chiudi</button></div>
+<form id="eventForm"><input type="hidden" id="eventId"><div class="form-grid">
+<div class="field full"><label>Titolo</label><input id="evTitle" required placeholder="Es. Gita a Verona"></div>
+<div class="field"><label>Data</label><input type="date" id="evDate" required></div><div class="field"><label>Categoria</label><select id="evCategory"><option>Viaggio</option><option>Lavoro</option><option>Betel</option><option>Adunanza</option><option>Assemblea</option><option>Ministero</option><option>Riposo</option><option>Ferie</option><option>Trasferimento</option><option>Altro</option></select></div>
+<div class="field"><label>Ora inizio</label><input type="time" id="evStart"></div><div class="field"><label>Ora fine</label><input type="time" id="evEnd"></div>
+<div class="field full"><label>Luogo</label><input id="evLocation" placeholder="Città o indirizzo"></div><div class="field full"><label>Note</label><textarea id="evNotes" placeholder="Dettagli, trasporti, cose da ricordare..."></textarea></div>
+</div><div class="actions" style="margin-top:16px"><button class="btn" type="submit">Salva attività</button><button class="btn danger" type="button" id="deleteEvent" onclick="deleteEvent()">Elimina</button></div></form></div></div>
+
+<div class="modal" id="placeModal"><div class="modalbox"><div class="modalhead"><h3>Destinazione</h3><button class="btn ghost" onclick="closeModal('placeModal')">Chiudi</button></div>
+<form id="placeForm"><input type="hidden" id="placeId"><div class="form-grid">
+<div class="field"><label>Nome</label><input id="plName" required></div><div class="field"><label>Tipo</label><input id="plType" placeholder="Città, lago, borgo..."></div>
+<div class="field full"><label>Perché visitarla / idee</label><textarea id="plNotes"></textarea></div><div class="field"><label>Tempo da Mantova</label><input id="plTime" placeholder="Es. 1h 20m"></div><div class="field"><label>Budget stimato (€ a testa)</label><input id="plCost" type="number" min="0" step=".01"></div>
+</div><div class="actions" style="margin-top:16px"><button class="btn">Salva meta</button><button type="button" class="btn danger" onclick="deletePlace()">Elimina</button></div></form></div></div>
+
+<div class="modal" id="expenseModal"><div class="modalbox"><div class="modalhead"><h3>Nuova spesa</h3><button class="btn ghost" onclick="closeModal('expenseModal')">Chiudi</button></div>
+<form id="expenseForm"><div class="form-grid">
+<div class="field full"><label>Descrizione</label><input id="exDesc" required placeholder="Es. Biglietti del treno"></div><div class="field"><label>Importo (€)</label><input id="exAmount" type="number" min="0" step=".01" required></div><div class="field"><label>Data</label><input id="exDate" type="date" value="2027-03-01"></div>
+<div class="field"><label>Categoria</label><select id="exCategory"><option>Trasporti</option><option>Carburante</option><option>Pedaggi</option><option>Parcheggio</option><option>Cibo</option><option>Attrazioni</option><option>Shopping</option><option>Altro</option></select></div><div class="field"><label>Pagato da</label><select id="exPaid"><option>Io</option><option>Amica 1</option><option>Amica 2</option></select></div><div class="field"><label>Divisione</label><select id="exSplit"><option value="3">Divisa tra 3</option><option value="1">Personale</option></select></div>
+</div><div class="actions" style="margin-top:16px"><button class="btn">Salva spesa</button></div></form></div></div>
+
+<div class="modal" id="taskModal"><div class="modalbox"><div class="modalhead"><h3>Nuovo promemoria</h3><button class="btn ghost" onclick="closeModal('taskModal')">Chiudi</button></div><form id="taskForm"><label>Attività</label><input id="taskText" required placeholder="Es. Controllare orari dei musei"><div style="height:12px"></div><label>Scadenza</label><input id="taskDue" type="date"><div class="actions" style="margin-top:16px"><button class="btn">Aggiungi</button></div></form></div></div>
+
+<script>
+const KEY='italyTripPlanner2027';
+const seedEvents=[
+['Arrivo a Malpensa e trasferimento a Mantova','2027-03-01','Trasferimento','', 'MXP → Mantova','Orario da definire in base al volo.'],
+['Giornata tranquilla a Mantova','2027-03-02','Riposo','','Mantova','Passeggiata nel centro storico, senza fretta.'],
+['Lavoro','2027-03-03','Lavoro','','Mantova','Giornata di lavoro.'],
+['Mercato e impegni abituali','2027-03-04','Lavoro','','Mantova','Mercato al mattino e adunanza la sera.'],
+['Lavoro / riposo','2027-03-05','Lavoro','','Mantova','Nessuna gita programmata.'],
+['Adunanza pionieri','2027-03-06','Adunanza','','','Impegno per tutta la giornata.'],
+['Assemblea','2027-03-07','Assemblea','','','Giornata dedicata all’assemblea.'],
+['Lavoro e recupero','2027-03-08','Lavoro','','Mantova','Giornata da tenere leggera.'],
+['Betel e visita a Bologna','2027-03-09','Betel','','Bologna','Visita Betel, poi passeggiata nel centro storico. Verificare disponibilità e prenotazione.'],
+['Gita a Verona','2027-03-10','Ferie','','Verona','Possibile giornata di ferie. Da valutare treno o auto.'],
+['Mercato e impegni abituali','2027-03-11','Lavoro','','Mantova','Mercato al mattino e adunanza la sera.'],
+['Gita a Venezia','2027-03-12','Ferie','','Venezia','Possibile giornata di ferie. Valutare treno e costi.'],
+['Lavoro al mattino, pomeriggio libero','2027-03-13','Lavoro','','Mantova','Pomeriggio flessibile, senza programmare troppo.'],
+['Lago di Garda / Sirmione','2027-03-14','Viaggio','','Sirmione','Da incastrare con ministero e adunanza.'],
+['Lavoro / riposo','2027-03-15','Lavoro','','Mantova','Giornata leggera.'],
+['Gita a Milano','2027-03-16','Viaggio','','Milano','Martedì libero. Confrontare treno e auto.'],
+['Pisa oppure Roma','2027-03-17','Ferie','','Da decidere','Scegliere una sola meta in base a tempi e budget: entrambe sono trasferte impegnative.'],
+['Mercato, impegni e preparativi','2027-03-18','Lavoro','','Mantova','Preparare i bagagli e verificare il trasferimento.'],
+['Partenza da Malpensa','2027-03-19','Trasferimento','','Mantova → MXP','Orario da definire in base al volo.']
+].map((e,i)=>({id:'e'+i,title:e[0],date:e[1],category:e[2],start:e[3],location:e[4],notes:e[5],end:''}));
+const seedPlaces=[
+['Venezia','Città d’arte','Canali, Piazza San Marco e passeggiate tra le calli.','2h circa',''],
+['Roma','Capitale','Centro storico, monumenti e siti archeologici. Trasferta lunga: valutare bene tempi e costi.','4h+ in treno',''],
+['Verona','Città d’arte','Arena, Piazza delle Erbe e centro storico.','45m–1h',''],
+['Lago di Garda / Sirmione','Lago e borgo','Castello Scaligero, centro storico e vista sul lago.','45m–1h',''],
+['Bologna','Città d’arte','Visita Betel e poi centro storico, portici e Piazza Maggiore.','1h 30m circa',''],
+['Milano','Città','Duomo, Galleria Vittorio Emanuele II e centro.','1h 30m circa',''],
+['Pisa','Città d’arte','Piazza dei Miracoli e Torre pendente. Trasferta lunga.','3h+','']
+].map((p,i)=>({id:'p'+i,name:p[0],type:p[1],notes:p[2],time:p[3],cost:p[4]}));
+const seedTasks=['Confermare gli orari dei voli','Organizzare trasferimento da e per Malpensa','Verificare come prenotare la visita a Betel','Confrontare treno e auto per le gite','Controllare orari e prezzi delle attrazioni','Preparare documenti di viaggio','Concordare eventuali spese comuni'];
+let data=load();
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)return x}catch(e){}return {events:seedEvents,places:seedPlaces,expenses:[],tasks:seedTasks.map((t,i)=>({id:'t'+i,text:t,done:false,due:''}))}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function uid(){return 'id'+Date.now()+Math.random().toString(16).slice(2,6)}
+function euro(n){return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0)}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='calendar')renderCalendar();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openEvent(ev=null){document.getElementById('eventForm').reset();document.getElementById('eventId').value=ev?.id||'';document.getElementById('eventModalTitle').textContent=ev?'Modifica attività':'Nuova attività';document.getElementById('evTitle').value=ev?.title||'';document.getElementById('evDate').value=ev?.date||'2027-03-01';document.getElementById('evCategory').value=ev?.category||'Viaggio';document.getElementById('evStart').value=ev?.start||'';document.getElementById('evEnd').value=ev?.end||'';document.getElementById('evLocation').value=ev?.location||'';document.getElementById('evNotes').value=ev?.notes||'';document.getElementById('deleteEvent').style.display=ev?'inline-block':'none';document.getElementById('eventModal').classList.add('show')}
+document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();let id=document.getElementById('eventId').value;let obj={id:id||uid(),title:evTitle.value,date:evDate.value,category:evCategory.value,start:evStart.value,end:evEnd.value,location:evLocation.value,notes:evNotes.value};if(id)data.events=data.events.map(x=>x.id===id?obj:x);else data.events.push(obj);closeModal('eventModal');save()};
+function deleteEvent(){let id=eventId.value;if(id&&confirm('Eliminare questa attività?')){data.events=data.events.filter(x=>x.id!==id);closeModal('eventModal');save()}}
+let month=new Date(2027,2,1);
+function changeMonth(n){month.setMonth(month.getMonth()+n);renderCalendar()}
+function goToday(){month=new Date(2027,2,1);renderCalendar()}
+function renderCalendar(){let y=month.getFullYear(),m=month.getMonth();monthTitle.textContent=new Intl.DateTimeFormat('it-IT',{month:'long',year:'numeric'}).format(month);let first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();let out=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map(x=>`<div class="weekday">${x}</div>`).join('');for(let i=0;i<42;i++){let d=i-first+1,cur=d>0&&d<=days,dt=cur?new Date(y,m,d):new Date(y,m,d<1?0:days+1),iso=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;let evs=data.events.filter(e=>e.date===iso).sort((a,b)=>(a.start||'').localeCompare(b.start||''));out+=`<div class="day ${cur?'':'out'}"><div class="daynum">${cur?d:(d<1?prev+d:d-days)}</div>${evs.map(e=>`<button class="cal-event ${cssCat(e.category)}" onclick="editEvent('${e.id}')">${e.start?e.start+' ':''}${esc(e.title)}</button>`).join('')}</div>`}calendarGrid.innerHTML=out;renderEventList()}
+function cssCat(c){if(['Lavoro'].includes(c))return'work';if(['Trasferimento','Viaggio'].includes(c))return'travel';if(['Adunanza','Assemblea','Betel','Ministero'].includes(c))return'meeting';if(c==='Riposo')return'rest';if(c==='Ferie')return'vacation';return''}
+function editEvent(id){let e=data.events.find(x=>x.id===id);if(e)openEvent(e)}
+function renderEventList(){let list=[...data.events].sort((a,b)=>a.date.localeCompare(b.date));allEvents.innerHTML=list.map(e=>`<div class="event"><div class="datebox"><b>${Number(e.date.slice(8,10))}</b><small>${new Date(e.date+'T12:00:00').toLocaleDateString('it-IT',{month:'short'})}</small></div><div style="flex:1"><strong>${esc(e.title)}</strong><small>${esc(e.location||e.category)} ${e.start?'· '+e.start:''}</small><br><span class="tag">${esc(e.category)}</span></div><button class="btn ghost" onclick="editEvent('${e.id}')">Modifica</button></div>`).join('')||'<div class="empty">Nessuna attività ancora.</div>'}
+function renderOverview(){let now=new Date('2027-03-01T12:00:00'),next=data.events.filter(e=>e.date>='2027-03-01').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);upcoming.innerHTML=next.map(e=>`<div class="event"><div class="datebox"><b>${e.date.slice(8,10)}</b><small>MAR</small></div><div><strong>${esc(e.title)}</strong><small>${esc(e.location||e.category)}</small></div></div>`).join('');let sum=data.expenses.reduce((s,x)=>s+Number(x.amount),0);overviewSpend.textContent=euro(sum);miniPlaces.innerHTML=data.places.slice(0,4).map(p=>`<div class="card span-3 destination"><span class="eyebrow" style="color:var(--olive)">${esc(p.type)}</span><div class="place">${esc(p.name)}</div><p>${esc(p.notes)}</p></div>`).join('')}
+function openPlace(p=null){placeForm.reset();placeId.value=p?.id||'';plName.value=p?.name||'';plType.value=p?.type||'';plNotes.value=p?.notes||'';plTime.value=p?.time||'';plCost.value=p?.cost||'';placeModal.classList.add('show')}
+placeForm.onsubmit=e=>{e.preventDefault();let id=placeId.value,obj={id:id||uid(),name:plName.value,type:plType.value,notes:plNotes.value,time:plTime.value,cost:plCost.value};if(id)data.places=data.places.map(p=>p.id===id?obj:p);else data.places.push(obj);closeModal('placeModal');save()}
+function deletePlace(){let id=placeId.value;if(id&&confirm('Eliminare questa destinazione?')){data.places=data.places.filter(p=>p.id!==id);closeModal('placeModal');save()}}
+function renderPlaces(){placesGrid.innerHTML=data.places.map(p=>`<div class="card span-4 destination"><span class="eyebrow" style="color:var(--olive)">${esc(p.type||'Destinazione')}</span><div class="place">${esc(p.name)}</div><p>${esc(p.notes)}</p><div style="margin-top:auto"><div class="rowline"><span>Da Mantova</span><b>${esc(p.time||'Da valutare')}</b></div><div class="rowline"><span>Stima a testa</span><b>${p.cost?euro(p.cost):'Da definire'}</b></div><button class="btn secondary" style="margin-top:10px" onclick="editPlace('${p.id}')">Modifica</button></div></div>`).join('')}
+function editPlace(id){let p=data.places.find(p=>p.id===id);if(p)openPlace(p)}
+function openExpense(){expenseForm.reset();exDate.value='2027-03-01';expenseModal.classList.add('show')}
+expenseForm.onsubmit=e=>{e.preventDefault();data.expenses.push({id:uid(),desc:exDesc.value,amount:Number(exAmount.value),date:exDate.value,category:exCategory.value,paid:exPaid.value,split:Number(exSplit.value)});closeModal('expenseModal');save()}
+function renderBudget(){let sum=data.expenses.reduce((s,x)=>s+x.amount,0);totalSpend.textContent=euro(sum);perPerson.textContent=euro(sum/3);expenseCount.textContent=data.expenses.length;overviewSpend.textContent=euro(sum);expenses.innerHTML=data.expenses.length?data.expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="rowline"><div><b>${esc(x.desc)}</b><br><span class="sub">${x.date} · ${esc(x.category)} · pagato da ${esc(x.paid)} · ${x.split===3?'diviso tra 3':'personale'}</span></div><div style="text-align:right"><b>${euro(x.amount)}</b><br><button class="btn ghost" style="padding:4px 9px;margin-top:4px" onclick="removeExpense('${x.id}')">Elimina</button></div></div>`).join(''):'<div class="empty">Non hai ancora registrato spese.</div>'}
+function removeExpense(id){if(confirm('Eliminare questa spesa?')){data.expenses=data.expenses.filter(x=>x.id!==id);save()}}
+function openTask(){taskForm.reset();taskModal.classList.add('show')}
+taskForm.onsubmit=e=>{e.preventDefault();data.tasks.push({id:uid(),text:taskText.value,due:taskDue.value,done:false});closeModal('taskModal');save()}
+function renderTasks(){tasksList.innerHTML=data.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><span style="flex:1">${esc(t.text)} ${t.due?`<small class="sub">· ${t.due}</small>`:''}</span><button class="btn ghost" style="padding:5px 9px" onclick="removeTask('${t.id}')">×</button></div>`).join('')||'<div class="empty">Nessun promemoria.</div>'}
+function toggleTask(id){let t=data.tasks.find(t=>t.id===id);t.done=!t.done;save()}
+function removeTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);save()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){renderOverview();renderCalendar();renderPlaces();renderBudget();renderTasks()}
+render();
+</script>
+</body></html>
